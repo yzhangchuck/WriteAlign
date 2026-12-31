@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "write-prediction"
+version = "0.1.0"
+description = "Write Prediction: sentence-level context compression"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4",
+  "transformers==5.20.2",
+]
+
+[project.optional-dependencies]
+qwen35 = [
+  "flash-qla==0.1.4",
+  "tilelang==0.1.16",
+]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["write_prediction*"]
+
+[project.scripts]
+write-prediction = "write_prediction.__main__:main"
